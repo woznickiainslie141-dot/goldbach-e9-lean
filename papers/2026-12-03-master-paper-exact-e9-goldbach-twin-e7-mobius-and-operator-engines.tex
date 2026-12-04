@@ -1,0 +1,214 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,mathtools,booktabs,xurl,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\Lx}{\mathcal L}
+\newcommand{\Lean}[1]{\nolinkurl{#1}}
+\newcommand{\eqd}{\coloneqq}
+\title[Exact band-restricted Goldbach under quasi-GRH]{Exact band-restricted Goldbach asymptotics under quasi-GRH\\and an audit of affine and correlation extensions}
+\author{Goldbach Parity Project}
+\date{December 4, 2026}
+\begin{document}
+\begin{abstract}
+Assume that the primitive Dirichlet \(L\)-functions, including the Riemann zeta function away from its pole, have no zeros in \(\operatorname{Re}s>\sigma_0\) for a fixed \(\tfrac12\le \sigma_0<1\). In each of two specified families of subexponential prime windows and for every fixed \(r\ge9\), we give an asymptotic for the number of primes \(p\) such that \(N-p\) is a product of \(r\) primes with one in each of \(r-1\) prescribed bands. The formula holds for every sufficiently large even \(N\), uniformly in admissible classes modulo a fixed modulus. The main term is unchanged when all primes are required to be pairwise distinct. An explicit eight-window configuration yields exact \(1+E_9\), including a sum-of-two-squares prime variant. These results, the fixed smooth-weight estimate, and an independent reflected per-box minor-arc estimate have Lean proofs. We prove a fixed proportional interval consequence in the text and identify the additional estimates needed for moving intervals, unconditional affine-prime asymptotics, and correlation extensions.
+\end{abstract}
+\maketitle
+
+\section{Definitions and formalized results}
+We use one-based window indices. Fix an integer \(k\ge8\), put \(r=k+1\), write \(\Lx=\log N\), and fix \(c_i>1\) for \(1\le i\le k\). The exponent bound is
+\[
+ b_k=\frac{k-7}{2k+3},\qquad 0<\alpha_i<b_k.
+\]
+Use one of these two families:
+\begin{enumerate}
+\item \(\lambda_i=\Lx^{\alpha_i}\) with \(\alpha_1<\cdots<\alpha_k\).
+\item \(\lambda_i=s^{i-1}\Lx^{\alpha_0}\) with a single exponent \(0<\alpha_0<b_k\) and fixed \(s>1+\tfrac83\max_i c_i\).
+\end{enumerate}
+For family (1), the adjacent ratios tend to infinity. In each family the bands are eventually pairwise disjoint. In the formal statements set
+\[
+ \mathcal P_i(N)=\{u\in\PP:e^{\lambda_i}<u\le e^{c_i\lambda_i},\ u\nmid N\},
+ \qquad B=\prod_{i=1}^k\log c_i.
+\]
+Let \(q\ge1\) be fixed and use \(0\le a<q\) for the representatives of residue classes. A class is admissible for \(N\) when \(\gcd(a,q)=\gcd(N-a,q)=1\). Let \(R(N;q,a)\) be the number of \emph{primes \(p\)} with \(p<N\), \(p\equiv a\bmod q\), and
+\[
+ N-p=\ell\prod_{i=1}^k u_i,\qquad \ell\in\PP,\quad u_i\in\mathcal P_i(N).
+\]
+Each qualifying \(p\) contributes once. Write \(R^{\mathrm{dist}}\) for the count requiring \(p,\ell,u_1,\ldots,u_k\) to be pairwise distinct. For a weight \(w\), write \(R_w\) for the sum of \(w(p/N)\) over primes counted by \(R\). Put
+\[
+ C_2=\prod_{\substack{v\in\PP\\v>2}}\left(1-\frac{1}{(v-1)^2}\right),
+ \qquad
+ \Sg(N;q)=2C_2\prod_{\substack{v\in\PP,\ v>2\\v\mid Nq}}\frac{v-1}{v-2},
+ \qquad
+ M_q(N)=\frac{\Sg(N;q)}{\varphi(q)}\frac{N}{(\log N)^2}.
+\]
+The product defining \(C_2\) is positive by absolute convergence of the summed deviations. In particular \(M_q(N)\ge 2 C_2 N/(\varphi(q)(\log N)^2)\).
+
+By \(\mathrm{QRH}(\sigma_0)\) we mean \(\tfrac12\le\sigma_0<1\) and zero-freeness for every primitive Dirichlet \(L\)-function in \(\operatorname{Re}s>\sigma_0\), excluding \(s=1\) for \(\zeta\). Dirichlet GRH gives the case \(\sigma_0=\tfrac12\).
+
+\begin{theorem}[Full-range and smooth-weight Goldbach]\label{thm:core}
+Assume \(\mathrm{QRH}(\sigma_0)\). For either window family and each fixed \(k,q\) as above,
+\[
+ R(N;q,a)=(B+o(1))M_q(N),\qquad
+ R^{\mathrm{dist}}(N;q,a)=(B+o(1))M_q(N)
+\]
+as \(N\to\infty\) through even integers, uniformly over admissible \(a\bmod q\). For fixed \(0<\eta\le 1/10\) and fixed \(w\in C_c^\infty(\mathbb R)\) with \(0\le w\le1\) and \(\operatorname{supp}w\subseteq[\eta/2,1-\eta/2]\), there exists \(\delta>0\) such that uniformly over the same classes,
+\[
+ R_w(N;q,a)= B M_q(N)\int_0^1 w(t)\,dt+
+ O\!\left(M_q(N)(\log N)^{-\delta}\right).
+\]
+The threshold and implicit constant may depend on the fixed data, including \(w\) in the smooth estimate.
+\end{theorem}
+
+\begin{corollary}[Exact \(1+E_r\) and the canonical eight windows]\label{cor:canonical}
+Under the same hypothesis, for every sufficiently large even \(N\) and every admissible \(a\bmod q\), there is a representation counted by \(R^{\mathrm{dist}}\). In each such representation \(N-p\) is squarefree,
+\(\omega(N-p)=\Omega(N-p)=k+1\), and \(\mu(N-p)=(-1)^{k+1}\).
+In particular take \(k=8\), \(c_i=2\), and \(\lambda_i=8^{i-1}\Lx^{1/500}\). With \(q=1\) the number of qualifying primes with all ten primes distinct is
+\[
+ ((\log 2)^8+o(1))\,\Sg(N;1)\frac{N}{(\log N)^2}.
+\]
+With \(q=4,\ a=1\) the coefficient is \(\tfrac12(\log 2)^8\), and the prime \(p\) is a sum of two integer squares.
+\end{corollary}
+
+The corollary follows from positivity of \(B\) and the lower bound on \(M_q(N)\). Distinctness gives the assertions about prime factors and the M\"obius sign. For \(q=4,\ a=1\), every even \(N\) gives an admissible class, \(\Sg(N;4)=\Sg(N;1)\), \(\varphi(4)=2\), and Fermat's two-squares theorem applies. The factor of one half refers to this residue class.
+
+\subsection{Comparison of counting conventions}
+Allowing band primes dividing \(N\) changes either sharp count by at most \(\omega(N)\): a representation counted only with this relaxation contains \(u_i\mid N\) and \(u_i\mid N-p\), hence \(p=u_i\). Consequently the two conventions have the same main term, including after restricting the range of \(p\) or adding a weight in \([0,1]\) on the scale of Theorem~\ref{thm:core}.
+
+Write \(S_A=\exp(\sum_i c_i\lambda_i)=N^{o(1)}\). For large \(N\), the band primes are distinct. If \(\ell\) lies in any band, the value \(N-p\) is at most \(S_A^2\). There are at most \(S_A^2\) such values of \(p\). If \(p=\ell\) or \(p=u_i\), then \(p\mid N\). These observations also bound the difference between the sharp and pairwise-distinct counts by \(N^{o(1)}+O(\log N)\). When \(N-p>S_A^2\), the quotient prime exceeds all the bands and unique factorization gives at most one tuple \((\ell,u_1,\ldots,u_k)\). The interior analytic proof uses this uniqueness and the full-range conclusions count \(p\) once throughout.
+
+\section{Proof in Lean}
+The theorem is proved by the companion Lean sources. This section describes the dependency chain so that each analytic assertion in the proof can be located in the published project. All declaration names below are in the namespace \Lean{GoldbachE9}.
+
+\begin{enumerate}
+\item \Lean{exists_paramSet_for_windowConfig} matches the real window data to parameters with rational slack. \Lean{G_k_eq_indicator_of_mem_support} identifies the divisor sum over products of band primes with the existential indicator on the fixed interior support of \(w\). It uses the separation of the bands and the upper bound for \(S_A^2\).
+\item The weighted von Mangoldt sum is split by the rough Vaughan identity. The QRH Type I evaluation is \Lean{typeI_main_asymptotic}. The corresponding Type I weight and its derivative are controlled by \Lean{W_UVz_asymp_and_deriv}, which also takes QRH in Lean.
+\item The Type II proof \Lean{typeII_T3_bound} uses finite multiplicative boxes, a smooth separation of the weight, and a second moment on dyadic scales. The major-arc input is \Lean{major_arc_proposition_4_1_coprime}; the reflected minor-arc input used here is \Lean{minor_arc_per_box_bound}. The final Type II theorem discharges the reduction's Type II premise using QRH.
+\item \Lean{smooth_asymptotic_of_T3_bound} combines these estimates and converts the von Mangoldt sum to a prime count. The public declaration \Lean{theorem_1_smooth} discharges the Type II premise. Smoothing from the interior and bounding the two endpoint tails gives \Lean{theorem_1_uniform} and its filter form \Lean{theorem_1_general}.
+\item \Lean{corollary_1_general_er_asymptotic} and \Lean{corollary_1_general_er_existence} give the distinct-prime conclusions with all \(k,q\) parameters. \Lean{corollary_1_part1_e9} and \Lean{corollary_1_part2_e9_sum_two_squares} give the canonical pair of results. The declarations ending in \Lean{_GRH} specialize the hypothesis.
+\end{enumerate}
+
+The separate declaration \Lean{minor_arc_per_box_bound_general} proves a reflected minor-arc estimate with window-dependent auxiliary prime multiplicities \(J_i\). In the notation of its type the restricted form is bounded by
+\[
+ C_{\mathrm{out}}(MN_0)Y(\log h)^{\theta_0-E_0},
+ \qquad E_0<E_1<\tfrac12\left(\sum_i j_i-\rho\right).
+\]
+Its inputs include size and separation of prime windows, dyadic box and shift inequalities, cutoff estimates, and upper bounds on the two endpoint energies. The statement has no QRH premise and no positive lower bound on endpoint energy. Its conclusion concerns a restricted reflected form on one box. Applying it to additional window families requires verification of the remaining analytic and parameter inputs of the full theorem.
+
+\section{Fixed proportional intervals}\label{sec:proportions}
+\begin{corollary}[Fixed proportional intervals]\label{cor:interval}
+Let the assumptions of Theorem~\ref{thm:core} hold and fix \(0\le u<v\le1\).
+The count with \(uN<p\le vN\) is
+\[
+ \bigl(B(v-u)+o(1)\bigr)M_q(N)
+\]
+uniformly in admissible classes. The same formula holds with pairwise distinct primes.
+\end{corollary}
+\begin{proof}
+The normalized positive counting measures on \((0,1)\) have total mass \(B+o(1)\) by Theorem~\ref{thm:core}. For any fixed \(\epsilon>0\), choose a smooth \(0\le w\le1\) supported inside \((u,v)\cap(0,1)\) with integral at least \(v-u-\epsilon\). The weighted theorem gives the lower bound on the limiting mass. For the upper bound choose a smooth weight below the indicator of the complement of \((u,v]\) with integral at least \(1-v+u-\epsilon\); its support can be chosen in \((0,u)\cup(v,1)\). Subtract its mass from the full mass, then let \(\epsilon\) decrease to zero. Both applications use a fixed \(\eta>0\) small enough for the chosen supports and are uniform in the admissible classes. The elementary estimate for repeated primes in Section~1 gives the second conclusion.
+\end{proof}
+
+For \(0<\theta<1\), the interval \((\theta N,\theta N+N]\) therefore has coefficient \(B(1-\theta)\) on the scale \(M_q(N)\). The previous coefficient \(B\) for this interval was false. The weight in Theorem~\ref{thm:core} is fixed as \(N\) varies. The corollary does not give a relative error on intervals of length \(N/(\log N)^C\) for \(C>0\), which need quantitative control for an \(N\)-dependent family of weights. Corollary~\ref{cor:interval} is a mathematical deduction in this paper; the Lean audit checks its two inputs.
+
+\section{Independent calculations for extensions}
+\subsection{Affine local factors}
+Fix coprime \(A\ge1,h\ne0\) with \(2\mid Ah\), and fix a modulus \(q\) and a class \(a_0\) with \(\gcd(a_0,q)=\gcd(Aa_0+h,q)=1\). Let \(b\) be a fixed product of \(k\) distinct odd band primes coprime to \(Ahq\). Solving \(A p+h=b\ell\) gives \(p=p_0+bt\), \(\ell=\ell_0+At\), where \(b\ell_0-Ap_0=h\). The class \(p\equiv a_0\bmod q\) fixes one class of \(t\bmod q\). For a prime \(v\nmid q\), the number \(\nu(v)\) of zeros of the product of the two forms modulo \(v\) is one if \(v\mid Abh\), and two otherwise: a slope zero modulo \(v\) leaves its constant nonzero, while nonzero slopes have coincident roots exactly when \(v\mid h\). For \(v\mid q\), the restricted forms are both units. Consequently
+\[
+ \frac{1}{q}
+ \prod_{\substack{v\in\PP\\v\mid q}}(1-1/v)^{-2}
+ \prod_{\substack{v\in\PP\\v\nmid q}}\frac{1-\nu(v)/v}{(1-1/v)^2}
+ =\frac{\Sg(|Ah|;q)}{\varphi(q)}
+   \prod_{v\mid b}\frac{v-1}{v-2}.
+\]
+Here the definition of \(\Sg(M;q)\) is used with \(M=|Ah|\). If \(P_{\min}\) is the smallest band prime, the last product is \(1+O_k(P_{\min}^{-1})\). This retains the band-prime factors in the local calculation. It does not supply an asymptotic for the affine prime pairs.
+
+For a separate squarefree-density calculation, consider \(An+h\) in a reduced class at \(v\), and assume \(v\) does not divide \(b\) if \(b\) is present as a fixed cofactor. If \(v\mid A\), all classes of \(n\bmod v^2\) remain, so the fraction with \(v^2\mid n\) is \(1/v^2\). If \(v\mid h\), the unit condition forces \(v\nmid n\). If \(v\nmid Ah\), exactly \(v(v-1)\) of the classes of \(n\bmod v^2\) remain, one of which is zero. This gives the candidate squarefree factor
+\[
+ C_{\rm sq}(A,h)=
+ \prod_{\substack{v\in\PP\\v\mid A}}\!\left(1-\frac{1}{v^2}\right)
+ \prod_{\substack{v\in\PP\\v\nmid Ah}}\!\left(1-\frac1{v(v-1)}\right).
+\]
+In particular at \(A=h=1\) this is Artin's constant. Turning the local factors into a global density in the exact band family requires a uniform count with square-divisibility conditions and a tail estimate.
+
+\subsection{Unconditional rough convolution in the scalar case}
+For \(z=\exp((\log x)^\zeta)\) with \(0<\zeta<1\), set
+\(R_z(n)=\mathbf 1_{P^-(n)>z}\) and \(V(z)=\prod_{v\in\PP,\,v\le z}(1-1/v)\). As usual \(R_z(1)=1\). Multiplicativity and the check on prime powers give
+\(\mu R_z=\mathbf 1_{z\text{-smooth}}*\mu\).
+For fixed \(d>0\), \(U=\lfloor x^d\rfloor\), \(t\asymp x\), and every fixed \(D>0\), this gives
+\begin{align*}
+ \sum_{n\le U}\frac{\mu(n)R_z(n)}{n}&=O_D((\log x)^{-D}),\\
+ \sum_{n\le U}\frac{\mu(n)R_z(n)\log(t/n)}{n}
+ &= V(z)^{-1}+O_D((\log x)^{-D}).
+\end{align*}
+Indeed the classical zero-free-region bound for the Mertens function gives, by partial summation, \(\sum_{m\le y}\mu(m)/m=O_D((\log y)^{-D})\) and \(\sum_{m\le y}\mu(m)\log m/m=-1+O_D((\log y)^{-D})\). The values \(0\) and \(-1\) of the two infinite sums follow from \(1/\zeta(s)\) and its derivative at \(s=1\). After convolution, for smooth factors \(a\le U^{1/2}\) the inner cutoff \(U/a\) is a fixed power of \(x\) or larger. The accumulated error has at most a power of \(\log x\) as a multiplier. For the remaining factors, Rankin's inequality with \(\epsilon=1/\log z\) gives
+\[
+ \sum_{\substack{a>U^{1/2}\\P^+(a)\le z}}\frac1a
+ \le U^{-\epsilon/2}\prod_{v\in\PP,\,v\le z}(1-v^{-1+\epsilon})^{-1}
+ \ll \exp(-c_d(\log x)^{1-\zeta})(\log z)^{e}.
+\]
+The Euler-product bound follows from \(v^\epsilon\le e\), Mertens' estimate, and summability of the quadratic terms for \(\epsilon\le1/4\). Trivial logarithmic bounds on the inner sums control the tail. Completing the smooth harmonic sum gives \(V(z)^{-1}\). In particular the scalar rough Vaughan weight formed by subtracting the product of the first sum and \(\sum_{m\le V}\Lambda(m)R_z(m)/m\) has the same main term for \(V\) a fixed power of \(x\). This calculation provides a scalar input. It does not evaluate the congruence-restricted Type I sum or the reflected weight excluding primes dividing \(N\).
+
+\section{Audit of the remaining analytic claims}
+\subsection{Affine \(p+2\), \(2p+1\), and wider reflected windows}
+The proposed exponent region for the affine and wider reflected applications was
+\[
+ (k+3)\alpha_k+\sum_i\alpha_i<k-7-4C .
+\]
+At \(C=0,\ k=8\), the algebraic region allows \(\alpha_8\) to approach \(1/12\) from below with smaller exponents tending to zero. This is a parameter calculation. The main reflected Lean theorem uses the two families in Section~1 and the upper bound \(1/19\) at \(k=8\).
+
+For the affine Type I argument, the displayed sieve sum in the previous draft must retain the quotient-prime indicator. Moreover the statement that the rough divisor \(q'\le x^{0.10}\) is automatically coprime to the band product after imposing \(P^-(q')>z\) requires that every band prime be at most \(z\). That follows from the chosen fixed \(\zeta>\alpha_k\) for sufficiently large \(x\), while the separate Bonferroni divisor made from primes at most \(z\) can share band or fixed primes and needs compatible residue conditions. For example a prime dividing both the modulus \(q\) of the fixed class of \(n\) and a divisor imposed on \(n\) conflicts with \(\gcd(a_0,q)=1\). By contrast, at a prime \(v\mid A\) with \(v\nmid q\), varying \(\ell\) in its progression modulo \(Aq\) gives local density \(1/v\) for \(v\mid n\). The exact local calculation in Section~4 incorporates this and the factors at the band primes. Proving the weighted prime main term still requires summable progression remainders after truncation and a full affine Type II estimate. The reflected Lean result supplies neither affine asymptotic. Consequently \(p+2\) and \(2p+1\) with exact band-restricted \(E_9\) remain objectives of this manuscript's affine argument.
+
+\subsection{Exact \(E_7\) sign counts and rough Chowla}
+Put \(G(n)=\mathbf 1_{An+h\in E_r^{\rm band}}\) with the window restrictions. For any finite range with positive arguments, the identities
+\[
+ \sum_{\lambda(n)=\pm1}G(n)=\tfrac12\sum_n G(n)(1\pm\lambda(n)),
+ \qquad
+ \sum_{\mu(n)=\pm1}G(n)=\tfrac12\sum_n G(n)(\mu(n)^2\pm\mu(n))
+\]
+show exactly what a proof of the sign counts must establish. Alongside the signed bound, the \(\mu\) case requires the squarefree count. The local factor alone does not prove it. The affine twisted major arcs and the extension of the reflected Type II construction to the relevant smooth--rough coefficients also require proofs. Accordingly the shifted and reflected \(E_7\) sign results are not stated as theorems here.
+
+For the rough binary correlation let \(z_0=\exp((\log x)^{\zeta_0})\). The pointwise difference between \(\lambda(n)R_{z_0}(n)\) and \(\mu(n)R_{z_0}(n)\) is supported on rough \(n\) divisible by \(v^2\) for a prime \(v>z_0\). Its summed absolute value is \(O(x/z_0)\) by the union bound. When \(\zeta_0=0\), \(z_0=e\) is constant and this bound is only \(O(x)\), so it gives no \(o(x)\) transfer to the Liouville correlation at that endpoint. When \(\zeta_0>0\), it controls the left-factor replacement. The right-factor square-divisor expansion still requires uniform correlation estimates in the resulting progressions. Neither the rough binary savings nor the Chowla threshold tables in the previous draft are consequences of the Lean declarations.
+
+\subsection{Operator budgets and the \(1+E_7\) cross-scale problem}
+If there are \(O(\Lx)\) scales on the left and \(O(\Lx^\beta)\) dyadic scales on the right, and the per-scale Cauchy--Schwarz estimate is
+\[
+ |T_{M,Y}|^2\ll x^2\Lx^{\theta_0-\gamma-E_0},
+\]
+a triangle-inequality sum gives \(O(x\Lx^{1+\beta+(\theta_0-\gamma-E_0)/2})\). To obtain a strict saving against \(x\Lx^{-t}\), the sufficient exponent inequality is
+\[
+ E_0>2+2\beta+\theta_0-\gamma+2t .
+\]
+In particular the target normalization \(t\) must be specified before stating a logarithmic threshold. An exponent calculation does not establish an operator norm bound or an architectural lower bound.
+
+For a conditional near-diagonal calculation, suppose \(O(\Lx)\) multiplicatively separated scales have vectors \(F_M\) with \(\|F_M\|_2^2\ll NY\Lx^{-2.43}\). Cauchy--Schwarz implies
+\[
+ \sum_{|\log(M_2/M_1)|\le\Lx^{0.40}}
+ |\langle F_{M_1},F_{M_2}\rangle|
+ \ll NY\Lx^{-1.03}.
+\]
+Indeed each \(M_1\) has \(O(1+\Lx^{0.40})\) eligible \(M_2\). This checks the near-diagonal exponent under its stated premise. For the six-window Goldbach application, one needs to identify the exact vectors and prove the requisite far off-diagonal estimate with their actual weights. The earlier claims about the restricted operator and the uniform size of its hit projection were not used as established theorems for any \(1+E_7\) conclusion.
+
+\section{Scope and reproducibility}
+The formal package covers the hypotheses and conclusions of Theorem~\ref{thm:core}, Corollary~\ref{cor:canonical}, and the reflected per-box estimate under the inputs listed in its Lean type. For the proof chain, see also \Lean{GoldbachE9/Analysis/TypeI.lean}, \Lean{GoldbachE9/Analysis/MajorArc.lean}, \Lean{GoldbachE9/MinorArc/MinorArcEngine.lean}, and \Lean{GoldbachE9/MainReduction.lean}. The manuscript calculations in Sections~3--5 have the status stated there. The affine results, broader heterogeneous domains, moving intervals, \(E_7\), and Chowla are outside the formal acceptance.
+
+Use Lean \Lean{v4.35.0} and Mathlib at the commit pinned in \Lean{lake-manifest.json}. From the project root run
+\begin{verbatim}
+lake build
+lake env lean --threads=1 --memory=3072 GoldbachE9/AxiomAudit.lean
+lake env leanchecker --verbose GoldbachE9.Main
+lake env leanchecker --verbose GoldbachE9.Corollaries
+\end{verbatim}
+The companion verification report records the actual commands and library cache usage. For the 22 audited declarations the axiom list is \(\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}\). QRH appears as an explicit argument of the final Goldbach statements. The numerical script checks selected rational and local identities independently of Lean.
+
+Aquila's preprint~\cite{Aquila} treats a related band-restricted Goldbach count assuming an additional reflected bilinear estimate and uses a different window setup. The formalized theorem here uses QRH alone on the two specified families. The prime-list method and the correlation context are related to Lichtman~\cite{Lichtman}. No assertion about priority or numerical improvement across different band setups is needed for the correspondence above.
+
+\begin{thebibliography}{9}
+\bibitem{Aquila} W.~Aquila, \emph{Conditional results at \(N-p\): higher divisor sums, band-prime cofactors, and a conditional reduction}, preprint, 2026. \url{https://hexagonmath.org/2611.00959v1}
+\bibitem{Lichtman} J.~D.~Lichtman, \emph{Improved bounds for the binary Chowla conjecture}, preprint, 2026. \url{https://arxiv.org/abs/2611.28392}
+\bibitem{MV} H.~L.~Montgomery and R.~C.~Vaughan, \emph{Multiplicative Number Theory I: Classical Theory}, Cambridge University Press, 2007.
+\end{thebibliography}
+\end{document}
