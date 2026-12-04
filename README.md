@@ -108,6 +108,14 @@ For fixed $0\le u<v\le1$, the paper derives the count $(B(v-u)+o(1))M_q(N)$ for 
 
 ## Companion notes
 
+### Chen's sieve and smaller exact factor counts
+
+For a fixed sufficiently large even $N=v+au$, the two new research notes count solutions in which each of $u,v$ is a prime or a product of two distinct primes, with every prime factor exceeding $N^{1/6}$. The first note gives separate lower bounds for the counts with $u$ prime and with $v$ prime. In particular, if $N$ has no exact $p+E_7$ representation, the same $N$ has both exact $p+E_6$ and exact $p+E_8$ representations. The long-interval statement is unconditional. The note also gives a shorter-interval version under Dirichlet GRH. [Two Chen sieve bounds (中文)](papers/2026-12-04-goldbach-chen-marginals-and-semiprime-correlation.md)
+
+The count with both $u,v$ prime equals their marginal product divided by the sample size, plus a single centered count of semiprime pairs. The second note evaluates the two mixed terms obtained by keeping one large cofactor prime and replacing the other prime indicator by a normalized roughness weight. A pointwise lower bound for the remaining correlation is open, both for binary Goldbach and for exact $p+E_7$. These are analytic manuscripts. The standalone Python check certifies the sieve margin $>5277/10^6$ by rational arithmetic and tests the finite identities. [Large-cofactor calculation (中文)](papers/2026-12-04-semiprime-cofactors-in-goldbach.md) · [Runnable certificate](scripts/check_goldbach_chen_margins.py)
+
+### Earlier companion notes
+
 | Note | What it contains |
 | --- | --- |
 | [Reflected minor-arc proof](papers/reflected-minor-arc-proof-notes.md) | More detail on the lattice lift, the 259-candidate mesh bound, the operator moment and its Lean dependencies. |
@@ -129,6 +137,7 @@ lake env lean --threads=1 --memory=3072 GoldbachE9/AxiomAudit.lean
 lake env leanchecker --verbose GoldbachE9.Main
 lake env leanchecker --verbose GoldbachE9.Corollaries
 python scripts/master_paper_complete_cert.py
+python scripts/check_goldbach_chen_margins.py
 ~~~
 
-The Python script checks selected finite calculations. The [verification report](verification/README.md) records the Lean checks and their exact scope.
+The Python scripts check selected finite calculations. The verification report records the Lean checks and their scope. [Lean verification report](verification/README.md)
