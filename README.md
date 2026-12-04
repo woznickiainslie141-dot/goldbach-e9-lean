@@ -1,14 +1,53 @@
-# Exact band-restricted Goldbach under quasi-GRH
-
-Under $\mathrm{QRH}(\sigma_0)$, Lean proves that **every sufficiently large even integer** has an exact $1+E_r$ representation for each fixed $r\ge9$. Here $E_r$ is a product of exactly $r$ distinct primes. The theorem also counts the representations subject to prescribed prime bands and a fixed congruence condition. The canonical $r=9$ result includes a variant in which the prime summand is a sum of two squares.
+# Exact 1+E₉ Goldbach under quasi-GRH
 
 [Paper (PDF)](papers/2026-12-03-master-paper-exact-e9-goldbach-twin-e7-mobius-and-operator-engines.pdf) · [LaTeX source](papers/2026-12-03-master-paper-exact-e9-goldbach-twin-e7-mobius-and-operator-engines.tex) · [中文综合稿](papers/2026-12-03-master-paper-exact-e9-goldbach-twin-e7-mobius-and-operator-engines.md) · [Lean verification report](verification/README.md)
 
-## Main theorem
+## Exact 1+E₉ Goldbach — proved in Lean
+
+**Assuming quasi-GRH, every sufficiently large even integer $N$ is a prime plus a product of exactly nine distinct primes.** All ten primes can be chosen pairwise distinct, with eight of the nine factors in prescribed subexponential prime bands.
+
+```math
+N=p+\ell r_1r_2r_3r_4r_5r_6r_7r_8
+```
+
+In the canonical construction, set $\lambda_i=8^{i-1}(\log N)^{1/500}$ and take $e^{\lambda_i}<r_i\leq e^{2\lambda_i}$ for $1\leq i\leq8$, with $r_i$ coprime to $N$. As $N$ tends to infinity through even integers, the number of eligible primes $p$ with all ten primes distinct is
+
+```math
+\bigl((\log 2)^8+o(1)\bigr)\mathfrak S(N;1)\frac{N}{(\log N)^2}.
+```
+
+Lean also proves that $N-p$ is squarefree, $\omega(N-p)=\Omega(N-p)=9$, and $\mu(N-p)=-1$. Here $\omega$ counts distinct prime factors and $\Omega$ counts them with multiplicity. [Exact 1+E₉ theorem](GoldbachE9/Main.lean#L2968)
+
+### Exact 1+E₉ with a two-square prime summand
+
+In the same bands, require $p\equiv1\bmod4$. Every sufficiently large even $N$ still has a representation with all ten primes distinct, and Lean proves $p=x^2+y^2$. The main term for the pairwise-distinct count is
+
+```math
+\frac{1}{2}(\log 2)^8\mathfrak S(N;1)\frac{N}{(\log N)^2}.
+```
+
+[Two-square theorem](GoldbachE9/Main.lean#L2989) · [Dirichlet GRH versions](GoldbachE9/Corollaries.lean#L109)
+
+## Exact E₉ for p+2 and 2p+1 — proposed unconditional results
+
+The affine program in the manuscript targets two separate asymptotic formulas for primes $p\leq x$. In each formula, $\ell,r_1,\ldots,r_8$ are distinct primes and each $r_i$ belongs to its prescribed band.
+
+- **Twin-prime-type target.** Count primes $p$ for which $p+2=\ell r_1\cdots r_8$.
+- **Sophie Germain-type target.** Count primes $p$ for which $2p+1=\ell r_1\cdots r_8$.
+
+With eight disjoint bands of multipliers $c_i=2$, such as the geometric bands above with $x$ in place of $N$, the proposed leading term for **each** count is
+
+```math
+2C_2(\log 2)^8\frac{x}{(\log x)^2}.
+```
+
+The manuscript computes the affine local factors and proves a scalar rough Möbius convolution identity. To obtain either asymptotic, the congruence-restricted Type I evaluation still needs summable sieve remainders with the prime-quotient condition, and the affine Type II estimate needs a complete proof. These are open steps in this project, and the two asymptotics are outside the Lean audit. [Manuscript’s affine audit](papers/2026-12-03-master-paper-exact-e9-goldbach-twin-e7-mobius-and-operator-engines.pdf)
+
+## General theorem — exact 1+Eᵣ for each fixed r ≥ 9
 
 ### Hypothesis and prime bands
 
-$\mathrm{QRH}(\sigma_0)$ assumes $\tfrac12\le\sigma_0<1$ and that every primitive Dirichlet $L$-function is zero-free in $\operatorname{Re}s>\sigma_0$, including the Riemann zeta function away from its pole at $s=1$. The case $\sigma_0=\tfrac12$ gives the Dirichlet GRH specialization. [Lean definition](GoldbachE9/Statement.lean#L32)
+$\mathrm{QRH}(\sigma_0)$ assumes $\tfrac12\le\sigma_0<1$ and that every primitive Dirichlet $L$-function is zero-free to the right of the vertical line with real part $\sigma_0$, including the Riemann zeta function away from its pole at $s=1$. The case $\sigma_0=\tfrac12$ gives the Dirichlet GRH specialization. [Lean definition](GoldbachE9/Statement.lean#L32)
 
 Fix $k=r-1\ge8$ and band multipliers $c_i>1$. For each even $N$, the prime $r_i$ lies in the band $(e^{\lambda_i},e^{c_i\lambda_i}]$ and does not divide $N$. [WindowConfig](GoldbachE9/Statement.lean#L59) supports two families.
 
@@ -23,27 +62,22 @@ Let $q\ge1$ be fixed. A residue class $a\bmod q$ is admissible for $N$ if $\gcd(
 
 Write $B=\prod_{i=1}^k\log c_i$. For even $N$, the normalization is
 
-$$
-M_q(N)=\frac{\mathfrak S(N;q)}{\varphi(q)}\frac{N}{(\log N)^2},
-\qquad
-\mathfrak S(N;q)=2C_2
-\prod_{\substack{v\mid Nq\\ v>2,\ v\ \mathrm{prime}}}\frac{v-1}{v-2},
-$$
+```math
+M_q(N)=\frac{\mathfrak S(N;q)}{\varphi(q)}\frac{N}{(\log N)^2},\qquad \mathfrak S(N;q)=2C_2\prod_{v\mid Nq,\ v>2}\frac{v-1}{v-2}.
+```
 
-where $C_2=\prod_{v>2,\ v\ \mathrm{prime}}(1-(v-1)^{-2})$ is the twin-prime constant. Then, as $N$ tends to infinity through even integers,
+The products are over primes. Here $C_2=\prod_{v>2}(1-(v-1)^{-2})$ is the twin-prime constant. As $N$ tends to infinity through even integers,
 
-$$
+```math
 R(N;q,a)=(B+o(1))M_q(N),\qquad
 R_{\mathrm{dist}}(N;q,a)=(B+o(1))M_q(N).
-$$
+```
 
 Both errors are uniform over admissible $a$ for the fixed modulus and window configuration. The paper also shows that allowing window primes dividing $N$ changes the count by at most $\omega(N)$, since such a window prime must equal $p$.
 
-### Consequences
+### Eventual existence and fixed smooth weights
 
 - **Exact $1+E_r$.** For each fixed $r\ge9$ and every sufficiently large even $N$, each admissible class contains a representation with all $r+1$ primes pairwise distinct. The formal conclusion includes squarefree $N-p$, $\omega(N-p)=\Omega(N-p)=r$, and $\mu(N-p)=(-1)^r$.
-- **Canonical $1+E_9$.** Take $k=8$, $c_i=2$, and $\lambda_i=8^{i-1}(\log N)^{1/500}$. With $q=1$, the count has leading coefficient $(\log 2)^8$ on the scale $\mathfrak S(N;1)N/(\log N)^2$. Every sufficiently large even $N$ admits such a representation with ten distinct primes and $\mu(N-p)=-1$.
-- **Two-square prime summand.** With the same eight bands and $p\equiv1\bmod4$, the leading coefficient is $\tfrac12(\log 2)^8$ on the same scale. Lean proves eventual existence with all ten primes distinct and with $p=x^2+y^2$.
 - **Fixed smooth weights.** For a fixed smooth $0\le w\le1$ supported in $[\eta/2,1-\eta/2]$ for fixed $0<\eta\le1/10$, the weighted count has main term $B M_q(N)\int_0^1w(t)\,dt$ and error $O(M_q(N)(\log N)^{-\delta})$ for some $\delta>0$. The weight in the count is $w(p/N)$.
 
 ## Lean declarations and verification
@@ -64,9 +98,9 @@ The independent theorem [minor_arc_per_box_bound_general](GoldbachE9/MinorArc/Mi
 
 The acceptance run included the Lake build, separate source checks of the Windows, Main, and Corollaries Lean modules, and kernel replay of Main and Corollaries. It used the existing dependency and build cache. The [axiom audit](GoldbachE9/AxiomAudit.lean) checked 22 declarations, including the analytic inputs and theorem specializations. Every [recorded axiom list](verification/axioms.txt) contains exactly `propext`, `Classical.choice`, and `Quot.sound`. QRH is an explicit argument of the Goldbach theorem types.
 
-## Results discussed in the paper
+## Further results and proof scope
 
-For fixed $0\le u<v\le1$, the paper derives the count $(B(v-u)+o(1))M_q(N)$ for $uN<p\le vN$ by squeezing with fixed smooth weights. This is a paper corollary of two audited Lean statements. The proposed moving intervals of length $N/(\log N)^C$, wider window domains, unconditional affine-prime asymptotics for $p+2$ and $2p+1$, and the $E_7$ and Chowla extensions have outstanding proof steps described in the paper.
+For fixed $0\le u<v\le1$, the paper derives the count $(B(v-u)+o(1))M_q(N)$ for $uN<p\le vN$ by squeezing with fixed smooth weights. This is a paper corollary of two audited Lean statements. The proposed moving intervals of length $N/(\log N)^C$, wider reflected window domains, exact $E_7$ sign equidistribution, and the Chowla and $1+E_7$ cross-scale extensions have outstanding proof steps described in the paper.
 
 ## Reproduce the checks
 
