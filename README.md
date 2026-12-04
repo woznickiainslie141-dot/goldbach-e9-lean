@@ -106,6 +106,18 @@ The acceptance run included the Lake build, separate source checks of the Window
 
 For fixed $0\le u<v\le1$, the paper derives the count $(B(v-u)+o(1))M_q(N)$ for $uN<p\le vN$ by squeezing with fixed smooth weights. This is a paper corollary of two audited Lean statements. The proposed moving intervals of length $N/(\log N)^C$, wider reflected window domains, exact $E_7$ sign equidistribution, and the Chowla and $1+E_7$ cross-scale extensions have outstanding proof steps described in the paper.
 
+## Companion notes
+
+| Note | What it contains |
+| --- | --- |
+| [Reflected minor-arc proof](papers/reflected-minor-arc-proof-notes.md) | More detail on the lattice lift, the 259-candidate mesh bound, the operator moment and its Lean dependencies. |
+| [Conditional odd-P₃ sieve](papers/conditional-odd-p3-sieve.md) | The square-modulus argument under the Huang–Li all-moduli hypothesis and a weighted sieve yielding an odd number of at most three prime factors. |
+| [Audited extension material](papers/extension-manuscript-notes.md) | Symmetric-power moments, a primitive lattice-point bound, Gaussian local factors, a subset-sum lemma and the remaining analytic gaps in three Gemini-assisted drafts. |
+| [Reflected rough Liouville slopes (中文)](papers/reflected-rough-liouville-slopes.md) | Subexponential mean-square cancellation, an explicit negative first moment for polynomial slopes, and an exact cube-root parity identity. |
+| [Rough Möbius layers](papers/rough-mobius-layer-identities.md) | Exact parity decomposition and the Dickman–Buchstab layer identities. |
+
+The companion notes preserve checked material from the November 30, December 3 and December 4 drafts. Run the [exact rational check](scripts/check_companion_arithmetic.py) for the numerical margins in the parity and cross-scale notes.
+
 ## Reproduce the checks
 
 Use Elan with the pinned Lean v4.35.0 toolchain and the [pinned Mathlib revision](lake-manifest.json). Run from the repository root.
