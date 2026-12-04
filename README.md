@@ -80,6 +80,10 @@ Both errors are uniform over admissible $a$ for the fixed modulus and window con
 - **Exact $1+E_r$.** For each fixed $r\ge9$ and every sufficiently large even $N$, each admissible class contains a representation with all $r+1$ primes pairwise distinct. The formal conclusion includes squarefree $N-p$, $\omega(N-p)=\Omega(N-p)=r$, and $\mu(N-p)=(-1)^r$.
 - **Fixed smooth weights.** For a fixed smooth $0\le w\le1$ supported in $[\eta/2,1-\eta/2]$ for fixed $0<\eta\le1/10$, the weighted count has main term $B M_q(N)\int_0^1w(t)\,dt$ and error $O(M_q(N)(\log N)^{-\delta})$ for some $\delta>0$. The weight in the count is $w(p/N)$.
 
+## Where to read the proof
+
+Section 2 of the paper proves the main asymptotic from the formalized analytic estimates. It gives the parameter choice, Vaughan decomposition, singular series, logarithmic saving, and steps from weighted counts to sharp counts and exact representations. The linked Lean sources contain the complete machine-checked proofs of the analytic estimates and the final theorem.
+
 ## Lean declarations and verification
 
 All the linked declarations are in the namespace GoldbachE9.
